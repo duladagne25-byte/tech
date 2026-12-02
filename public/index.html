@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dilan Tech Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">DILAN<span>TECH</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="admin.html" class="btn-admin">Admin Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <a href="admin.html" target="_blank">Admin Login</a>
+  <!-- Home / Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Enterprise IT & Workflow Solutions</span>
+        <h1>Smart Technology & Company Workflow Management</h1>
+        <p>Dilan Tech delivers modern software infrastructure, digital project galleries, seamless client communication, and integrated workflow management.</p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn-primary">Get Started</a>
+          <a href="#gallery" class="btn-secondary">Explore Gallery</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>System Highlights</h3>
+        <ul>
+          <li>✔ Centralized Workflow & File Distribution</li>
+          <li>✔ Real-Time Client Support Chat</li>
+          <li>✔ Multi-Gateway Payment Support</li>
+          <li>✔ Role-Based Admin Control Panel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">About Dilan Tech</h2>
+      <p class="section-subtitle">Empowering organizations with streamlined digital workflows and reliable tech services.</p>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Our Mission</h3>
+          <p>To simplify company operations through intuitive management systems, secure document sharing, and responsive client support.</p>
+        </div>
+        <div class="card">
+          <h3>Workflow Excellence</h3>
+          <p>Our internal team collaborates using structured workflow materials and real-time asset tracking managed directly by system administrators.</p>
+        </div>
+        <div class="card">
+          <h3>Client-First Approach</h3>
+          <p>From instant chat assistance to flexible local and international payment options, we make working with Dilan Tech effortless.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section (Dynamically synced with Admin uploads) -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="section-title">Project & Company Gallery</h2>
+      <p class="section-subtitle">Showcasing our latest deployments, hardware setups, and team milestones.</p>
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Items rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment Methods Section -->
+  <section id="payments" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Supported Payment Methods</h2>
+      <p class="section-subtitle">Fast, secure transactions for services, invoices, and project milestones.</p>
+      <div class="payment-grid">
+        <div class="payment-card" onclick="selectPayment('Telebirr')">
+          <h4>Telebirr</h4>
+          <p>Instant mobile money transfer</p>
+          <span class="pay-tag">Pay with Telebirr →</span>
+        </div>
+        <div class="payment-card" onclick="selectPayment('CBE Birr / Bank Transfer')">
+          <h4>Commercial Bank (CBE)</h4>
+          <p>Direct bank & mobile banking</p>
+          <span class="pay-tag">Pay via CBE →</span>
+        </div>
+        <div class="payment-card" onclick="selectPayment('Chapa Checkout')">
+          <h4>Chapa Gateway</h4>
+          <p>Local cards & multi-bank checkout</p>
+          <span class="pay-tag">Pay with Chapa →</span>
+        </div>
+        <div class="payment-card" onclick="selectPayment('International Card (Visa/Mastercard)')">
+          <h4>International Cards</h4>
+          <p>Visa, Mastercard & global wire</p>
+          <span class="pay-tag">Pay with Card →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Email Section -->
+  <section id="contact" class="section">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title" style="text-align: left;">Contact Us</h2>
+        <p>Have a project inquiry or need technical assistance? Send a direct email message to our team.</p>
+        <div class="contact-info">
+          <p><strong>Email:</strong> info@dilantech.com</p>
+          <p><strong>Support Hours:</strong> Mon – Sat, 8:30 AM – 6:00 PM</p>
+          <p><strong>Location:</strong> Addis Ababa, Ethiopia</p>
+        </div>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <input type="text" id="contact-name" placeholder="Your Full Name" required />
+        <input type="email" id="contact-email" placeholder="Your Email Address" required />
+        <input type="text" id="contact-subject" placeholder="Subject" required />
+        <textarea id="contact-message" rows="4" placeholder="Write your message here..." required></textarea>
+        <button type="submit" class="btn-primary">Send Email Message</button>
+        <p id="contact-status" class="status-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Dilan Tech Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Live Chat Box -->
+  <div class="chat-widget">
+    <button id="chat-toggle" class="chat-toggle">💬 Live Chat</button>
+    <div id="chat-box" class="chat-box hidden">
+      <div class="chat-header">
+        <span>Dilan Tech Support</span>
+        <button id="chat-close">&times;</button>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg bot">Hello! Welcome to Dilan Tech. How can we help you today?</div>
+      </div>
+      <form id="chat-form" class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message..." required />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+      <h3 id="modal-payment-title">Complete Payment</h3>
+      <form id="payment-form">
+        <input type="text" id="pay-client" placeholder="Client / Company Name" required />
+        <input type="number" id="pay-amount" placeholder="Amount (ETB / USD)" required />
+        <input type="text" id="pay-ref" placeholder="Transaction Reference / Phone" required />
+        <button type="submit" class="btn-primary" style="width: 100%;">Confirm Payment</button>
+      </form>
+      <p id="payment-status" class="status-msg"></p>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script src="admins.js"></script>
+</body>
+</html>

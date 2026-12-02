@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Dilan Tech Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+    .login-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .login-box h2 { margin-bottom: 8px; color: #0f172a; }
+    .login-box p { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; }
+    .login-box input {
+      width: 100%; padding: 12px; margin-bottom: 15px;
+      border: 1px solid #cbd5e1; border-radius: 6px;
+    }
+    .admin-layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 250px; background: #0f172a; color: #fff;
+      padding: 25px 15px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .sidebar h3 { color: #38bdf8; margin-bottom: 20px; padding-left: 10px; }
+    .tab-btn {
+      background: transparent; color: #cbd5e1; border: none;
+      text-align: left; padding: 12px 15px; border-radius: 6px;
+      cursor: pointer; font-size: 0.95rem; font-weight: 500;
+    }
+    .tab-btn:hover, .tab-btn.active { background: #2563eb; color: #fff; }
+    .admin-main { flex: 1; padding: 30px; background: #f8fafc; }
+    .admin-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0;
+    }
+    .panel { background: #fff; padding: 25px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px; }
+    .form-row input, .form-row select, .form-row textarea {
+      padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
+    th { background: #f1f5f9; color: #0f172a; }
+    .btn-danger {
+      background: #ef4444; color: #fff; border: none;
+      padding: 6px 12px; border-radius: 4px; cursor: pointer;
+    }
+    .btn-download {
+      background: #10b981; color: #fff; text-decoration: none;
+      padding: 6px 12px; border-radius: 4px; font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-box">
+      <h2>Dilan Tech Admin</h2>
+      <p>Sign in to manage company workflows, files, gallery, and admins.</p>
+      <form id="login-form">
+        <input type="text" id="login-user" placeholder="Username (default: admin)" required />
+        <input type="password" id="login-pass" placeholder="Password (default: dilan123)" required />
+        <button type="submit" class="btn-primary" style="width: 100%;">Login to Dashboard</button>
+      </form>
+      <p id="login-error" style="color: #ef4444; margin-top: 10px;"></p>
+      <a href="index.html" style="display:block; margin-top:15px; font-size:0.9rem; color:#2563eb;">← Back to Public Website</a>
+    </div>
+  </div>
+
+  <!-- ADMIN CONTROL DASHBOARD -->
+  <div id="dashboard-screen" class="admin-layout hidden">
+    <aside class="sidebar">
+      <h3>DILAN ADMIN</h3>
+      <button class="tab-btn active" onclick="showTab('workflow', this)">📁 Workflow & Files</button>
+      <button class="tab-btn" onclick="showTab('gallery', this)">🖼️ Manage Gallery</button>
+      <button class="tab-btn" onclick="showTab('admins', this)">👤 Manage Admins</button>
+      <button class="tab-btn" onclick="showTab('messages', this)">✉️ Emails & Chats</button>
+      <button class="tab-btn" onclick="showTab('payments', this)">💳 Payments Log</button>
+      <hr style="border-color: #1e293b; margin: 10px 0;" />
+      <a href="index.html" class="tab-btn" style="text-decoration:none;">🌐 View Public Site</a>
+      <button class="tab-btn" onclick="logoutAdmin()" style="color: #f87171;">🚪 Logout</button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-header">
+        <h2 id="panel-title">Company Workflow & Files</h2>
+        <span id="current-admin-badge" style="font-weight: 600; color: #2563eb;"></span>
+      </div>
+
+      <!-- TAB 1: WORKFLOW & FILE UPLOADS -->
+      <div id="tab-workflow" class="panel">
+        <h3>Add Company Workflow Material or File</h3>
+        <form id="workflow-form" style="margin-top: 15px;">
+          <div class="form-row">
+            <input type="text" id="wf-title" placeholder="Material / Document Title" required />
+            <select id="wf-dept">
+              <option value="Engineering & IT">Engineering & IT</option>
+              <option value="Operations & SOP">Operations & SOP</option>
+              <option value="Finance & Billing">Finance & Billing</option>
+              <option value="Client Onboarding">Client Onboarding</option>
+            </select>
+            <input type="file" id="wf-file" />
+          </div>
+          <div class="form-row">
+            <textarea id="wf-notes" rows="2" placeholder="Workflow instructions or summary notes..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">+ Add Workflow Material</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Department</th>
+              <th>Instructions / Notes</th>
+              <th>Attached File</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="workflow-table"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 2: GALLERY MANAGEMENT -->
+      <div id="tab-gallery" class="panel hidden">
+        <h3>Add New Item to Public Gallery</h3>
+        <form id="gallery-form" style="margin-top: 15px;">
+          <div class="form-row">
+            <input type="text" id="gal-title" placeholder="Project / Photo Title" required />
+            <input type="text" id="gal-cat" placeholder="Category (e.g., Networking, Software)" required />
+            <input type="file" id="gal-file" accept="image/*" />
+          </div>
+          <div class="form-row">
+            <input type="url" id="gal-url" placeholder="OR paste an Image URL (optional if file selected)" />
+          </div>
+          <button type="submit" class="btn-primary">+ Publish to Gallery</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-gallery-table"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 3: ADMIN ACCOUNT MANAGEMENT -->
+      <div id="tab-admins" class="panel hidden">
+        <h3>Add or Change System Admins</h3>
+        <form id="admin-account-form" style="margin-top: 15px;">
+          <div class="form-row">
+            <input type="text" id="new-admin-user" placeholder="Admin Username" required />
+            <input type="password" id="new-admin-pass" placeholder="New Password" required />
+            <select id="new-admin-role">
+              <option value="Super Admin">Super Admin</option>
+              <option value="Workflow Manager">Workflow Manager</option>
+              <option value="Content Editor">Content Editor</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">Save / Update Admin</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-list-table"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 4: EMAILS & LIVE CHAT -->
+      <div id="tab-messages" class="panel hidden">
+        <h3>Contact Form Emails</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>From</th>
+              <th>Email</th>
+              <th>Subject</th>
+              <th>Message</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="email-table"></tbody>
+        </table>
+
+        <h3 style="margin-top: 30px;">Live Chat Logs</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Sender</th>
+              <th>Message</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="chat-table"></tbody>
+        </table>
+      </div>
+
+      <!-- TAB 5: PAYMENTS LOG -->
+      <div id="tab-payments" class="panel hidden">
+        <h3>Submitted Client Payments</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Reference</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="payment-table"></tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
